@@ -12,14 +12,20 @@ function StudentTable({ students, onDelete }) {
 
   return (
     <>
-      <div className="bg-white rounded-[20px] border border-[#E8E2D6] shadow-[0_4px_18px_rgba(31,81,56,0.06)] p-6 md:p-8">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+      <div className="bg-white rounded-[20px] border 
+      border-[#E8E2D6]
+       shadow-[0_4px_18px_rgba(31,81,56,0.06)] p-6 md:p-8">
+        <div className="flex flex-col sm:flex-row sm:items-center
+         sm:justify-between gap-4 mb-6">
           <div>
             <h2 className="text-xl font-semibold text-[#1F5138]">Registered Students</h2>
             <p className="text-[13px] text-[#6B7A70]">All student records and active markers</p>
           </div>
 
-          <span className="flex items-center gap-1.5 text-[12.5px] font-semibold text-[#1F5138] bg-[#EAF3EC] rounded-full px-3.5 py-1.5">
+          <span className="flex items-center 
+          gap-1.5 text-[12.5px]
+           font-semibold text-[#1F5138] bg-[#EAF3EC] 
+           rounded-full px-3.5 py-1.5">
             <Users2 size={14} />
             {students.length}
           </span>
@@ -28,6 +34,8 @@ function StudentTable({ students, onDelete }) {
         <div className="table-scroll overflow-x-auto rounded-[14px] border border-[#E8E2D6]">
           <Table hover responsive className="mb-0 align-middle">
             <thead>
+            
+            
               <tr className="text-[12px] font-semibold uppercase tracking-wide text-[#8B6B4A]">
                 <th className="py-3 px-4 bg-[#F6F4EE]">#</th>
                 <th className="py-3 px-4 bg-[#F6F4EE]">Student</th>
@@ -37,6 +45,8 @@ function StudentTable({ students, onDelete }) {
                 <th className="py-3 px-4 bg-[#F6F4EE]">Coordinates</th>
                 <th className="py-3 px-4 bg-[#F6F4EE] text-right">Action</th>
               </tr>
+           
+           
             </thead>
             <tbody>
               {students.length === 0 && (
@@ -77,13 +87,20 @@ function StudentTable({ students, onDelete }) {
         show={studentPendingDelete !== null}
         onHide={() => setStudentPendingDelete(null)}
         centered
-        contentClassName="border-0 rounded-[20px] overflow-hidden"
-      >
+        contentClassName="border-0 rounded-[20px] overflow-hidden">
+
+
         <div className="p-8">
-          <div className="w-12 h-12 rounded-full bg-[#FBEAEA] text-[#B3413A] flex items-center justify-center mb-5">
+          <div className="w-12 h-12 rounded-full bg-[#FBEAEA] 
+          text-[#B3413A] flex
+           items-center
+            justify-center mb-5">
             <AlertTriangle size={22} />
+
+
           </div>
           <h3 className="text-lg font-semibold text-[#1F5138] mb-2">Confirm Deletion</h3>
+         
           <p className="text-[13.5px] text-[#6B7A70] leading-relaxed mb-2">
             Are you sure you want to permanently remove{' '}
             {studentPendingDelete ? (
@@ -95,22 +112,40 @@ function StudentTable({ students, onDelete }) {
             )}
             's record? This action cannot be undone.
           </p>
+        
           <span className="block h-[2px] w-12 bg-[#C8A96A] rounded-full my-5" />
+         
+         
           <div className="flex flex-wrap gap-3">
             <button
               type="button"
               onClick={handleConfirmDelete}
-              className="h-[48px] px-6 rounded-[14px] bg-[#B3413A] text-white text-[14px] font-semibold hover:bg-[#96332D] transition-colors duration-200"
-            >
-              Delete
+              className="h-[48px] px-6 rounded-[14px] 
+              bg-[#B3413A]
+               text-white
+                text-[14px] 
+                font-semibold
+                 hover:bg-[#96332D] 
+                 transition-colors duration-200" 
+                 
+                 >Delete
             </button>
+
+
             <button
               type="button"
               onClick={() => setStudentPendingDelete(null)}
-              className="h-[48px] px-6 rounded-[14px] bg-white text-[#8B6B4A] text-[14px] font-semibold border border-[#8B6B4A] hover:bg-[#F6F4EE] transition-colors duration-200"
-            >
-              Cancel
+              className="h-[48px] px-6 rounded-[14px] 
+              bg-white text-[#8B6B4A] 
+              text-[14px]
+               font-semibold border 
+              border-[#8B6B4A] hover:bg-[#F6F4EE]
+               transition-colors duration-200"
+            > Cancel
             </button>
+          
+          
+          
           </div>
         </div>
       </Modal>
